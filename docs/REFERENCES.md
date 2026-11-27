@@ -36,14 +36,12 @@
 | --- | --- |
 | MSI MAG FORGE 112R (`msi_mag_forge_112r`) | [MSI specifications](https://www.msi.com/PC-Case/MAG-FORGE-112R/Specification) |
 | Corsair 4000D Airflow (`corsair_4000d_airflow`) | [Corsair quick-start guide](https://assets.corsair.com/image/upload/v1684779868/corsairmedia/sys_master/productcontent/WW_4000D_4000D_Airflow_QSG_AB.pdf) |
-| Corsair 5000D Airflow (`corsair_5000d_airflow`) | [Corsair product specifications](https://www.corsair.com/us/en/p/pc-cases/cc-9011210-ww/5000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011210-ww) and [quick-start guide](https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_5000D_5000D_Airflow_QSG_WEB_AA.pdf) |
 | Corsair 7000D Airflow (`corsair_7000d_airflow`) | [Corsair 7000D Airflow quick-start guide](https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_7000D_7000D_Airflow_QSG_AA.pdf) |
 | NZXT H5 Flow (`nzxt_h5_flow`) | [NZXT H5 Flow (2024) specifications](https://support.nzxt.com/hc/en-us/articles/40225168535451-H5-Flow-2024-Specs) |
 | NZXT H7 Flow 2024 (`nzxt_h7_flow`) | [NZXT H7 Flow specifications](https://support.nzxt.com/hc/en-us/articles/40379376386203-H7-Flow-2024-Specs) and [NZXT Kraken Elite compatibility chart](https://support.nzxt.com/hc/en-us/articles/35287289515035-What-NZXT-cases-are-the-Kraken-Elite-series-compatible-with) |
 | Fractal Design Pop Air (`fractal_pop_air`) | [Fractal Pop Air specifications](https://www.fractal-design.com/products/cases/pop-series/pop-air/pop-air-rgb-black-tg-clear-tint/) and [radiator support](https://support.fractal-design.com/support/solutions/articles/4000184344-pop-radiator-support) |
 | Fractal Design Meshify 2 (`fractal_meshify_2`) | [Fractal Meshify 2 specifications](https://www.fractal-design.com/products/cases/meshify-series/meshify-2/meshify-2-black-light-tg/) and [radiator compatibility](https://support.fractal-design.com/support/solutions/articles/4000174746-meshify-2) |
 | Lian Li LANCOOL 216 (`lian_li_lancool_216`) | [Lian Li LANCOOL 216 specifications](https://lian-li.com/product/lancool-216/) |
-| Phanteks NV5 (`phanteks_nv5`) | [Phanteks NV5 specifications](https://phanteks.com/product/nv5-black/) |
 | MSI MAG PANO 100R PZ (`msi_mag_pano_100r`) | [MSI MAG PANO 100R PZ specifications](https://www.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification) |
 ## Graphics cards
 | Component | Source |
@@ -123,13 +121,10 @@
 | Corsair RM850x (`corsair_rm850x`) | [Corsair RMx 850 W power supplies](https://www.corsair.com/us/en/c/psu/atx-power-supply) |
 | Corsair RM1000x (`corsair_rm1000x`) | [Corsair RMx 1000 W power supplies](https://www.corsair.com/us/en/c/psu/1000w-psu) |
 | be quiet! Pure Power 12 M 750W (`be_quiet_pure_power_12m_750`) | [be quiet! Pure Power 12 M 750W](https://www.bequiet.com/en/powersupply/4083) |
-| be quiet! Pure Power 12 M 850W (`be_quiet_pure_power_12m_850`) | [be quiet! power supplies](https://www.bequiet.com/en/powersupply) |
 | MSI MPG A850G PCIE5 (`msi_mpg_a850g_pcie5`) | [MSI specification sheet](https://storage-asset.msi.com/datasheet/power-supply/global/MPG-A850G-PCIE5.pdf) |
 | MSI MPG A1000G PCIE5 (`msi_mpg_a1000g_pcie5`) | [MSI product page](https://www.msi.com/Power-Supply/MPG-A1000G-PCIE5/Overview) |
 | Corsair SF750 750W SFX (`corsair_sf750_sfx`) | [Corsair SF750 specifications](https://www.corsair.com/us/en/p/psu/cp-9020284-na/sf-series-sf750-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020284-na) |
 | Cooler Master V SFX Gold 850 ATX 3.1 (`coolermaster_v_sfx_gold_850`) | [Cooler Master specifications](https://www.coolermaster.com/en-global/products/v-sfx-gold-850-atx-3-1.html) |
-| SilverStone SX1000R Platinum SFX-L (`silverstone_sx1000r_platinum`) | [SilverStone PSU comparison](https://www.silverstonetek.com/tw/page/PSU-comparison) |
-| SilverStone SX1000 Platinum SFX-L (`silverstone_sx1000_lpt`) | [SilverStone PSU comparison](https://www.silverstonetek.com/tw/page/PSU-comparison) |
 ### Additional cooler references
 | Component | Manufacturer reference |
 | --- | --- |

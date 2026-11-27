@@ -1,14 +1,13 @@
 /*
-   PC Build Advisor knowledge base (manufacturer-sourced compatibility catalog)
+   PC Build Advisor facts and rules, specs from manufacturer pages.
    Units: millimeters, watts, gigabytes. Source pages were accessed 2026-11-21.
-   Catalog entries are retained only where key specifications are verified.
-   CPU compatibility in this advisor uses matching socket as its criterion.
+   Keep the verified specs here; missing ones should stay unknown.
+   CPU check is just socket matching for now, not BIOS support.
 */
 
 :- encoding(utf8).
 
-% These catalog facts are grouped by component, so predicate clauses recur
-% across the file. Mark those predicates as intentionally discontiguous.
+% Facts are grouped by part, so the same predicate shows up in different places.
 :- discontiguous case_cooler_clearance_mm/2.
 :- discontiguous case_form_factor_support/2.
 :- discontiguous case_gpu_clearance_mm/2.
@@ -44,10 +43,9 @@ component(msi_pro_b650s_wifi, motherboard, 'MSI PRO B650-S WIFI', msi).
 component(msi_b550m_pro_vdh_wifi, motherboard, 'MSI B550M PRO-VDH WIFI', msi).
 component(msi_mag_forge_112r, case, 'MSI MAG FORGE 112R', msi).
 
-% ------------------------- CPU catalog -------------------------
-% 10 AMD + 10 Intel desktop models. Exact socket/series/TDP facts are recorded
-% only for models individually verified below; other rows stay unknown until
-% model-specific manufacturer specifications are checked.
+% CPUs
+% Only fill in socket/series/TDP after checking that model's specs.
+% Leave anything missing as unknown.
 component(amd_ryzen_5_9600x, cpu, 'AMD Ryzen 5 9600X', amd).
 component(amd_ryzen_7_9700x, cpu, 'AMD Ryzen 7 9700X', amd).
 component(amd_ryzen_9_9900x, cpu, 'AMD Ryzen 9 9900X', amd).
@@ -98,7 +96,7 @@ cpu_socket(intel_core_i7_12700k, lga1700). cpu_series(intel_core_i7_12700k, inte
 cpu_socket(intel_core_i3_14100, lga1700). cpu_series(intel_core_i3_14100, intel_14th).
 cpu_socket(intel_core_i3_12100, lga1700). cpu_series(intel_core_i3_12100, intel_12th).
 
-% UI tier labels let the advisor offer each consumer segment as a group.
+% Groups like i5 and Ryzen 5.
 processor_tier(intel_core_i3_14100, i3). processor_tier(intel_core_i3_12100, i3).
 processor_tier(intel_core_i5_14600k, i5). processor_tier(intel_core_i5_14600kf, i5).
 processor_tier(intel_core_i5_13600k, i5). processor_tier(intel_core_i5_12600k, i5).
@@ -114,7 +112,7 @@ processor_tier(amd_ryzen_7_7700, ryzen7). processor_tier(amd_ryzen_7_5800x3d, ry
 processor_tier(amd_ryzen_9_9900x, ryzen9). processor_tier(amd_ryzen_9_9950x, ryzen9).
 processor_tier(amd_ryzen_9_7950x, ryzen9).
 
-% Platform map filters boards by socket and memory generation.
+% Board groups by socket and DDR type.
 motherboard_platform(am4, ddr4).
 motherboard_platform(am5, ddr5).
 motherboard_platform(lga1700, ddr4).
@@ -124,8 +122,8 @@ board_platform(Board, Socket, MemoryType) :-
 platform_boards_for_cpu(Cpu, Board) :-
     cpu_socket(Cpu, Socket), board_platform(Board, Socket, _).
 
-% ---------------------- Motherboard catalog ---------------------
-% Intel boards use LGA1700. Check each board's DDR generation separately.
+% Motherboards
+% These Intel boards use LGA1700, but their DDR types can be different.
 component(msi_mag_x870_tomahawk, motherboard, 'MSI MAG X870 TOMAHAWK WIFI', msi).
 component(msi_x870e_carbon, motherboard, 'MSI MPG X870E CARBON WIFI', msi).
 component(msi_b850_gaming_plus, motherboard, 'MSI B850 GAMING PLUS WIFI', msi).
@@ -150,8 +148,7 @@ motherboard_socket(msi_pro_b760m_a_wifi_ddr4, lga1700). motherboard_form_factor(
 motherboard_socket(msi_b660m_mortar, lga1700). motherboard_form_factor(msi_b660m_mortar, micro_atx). motherboard_memory(msi_b660m_mortar, ddr5).
 
 % motherboard_storage(Board, SataPortCount, NvmeM2Sizes, SataM2Sizes).
-% Each size list covers the slots that support that protocol. An empty list
-% means the board has no documented M.2 slot for that protocol.
+% Sizes supported for each M.2 protocol. [] means no documented slot for it.
 motherboard_storage(msi_mag_x870_tomahawk, 4, [2260, 2280, 22110], []).
 motherboard_storage(msi_x870e_carbon, 4, [2260, 2280, 22110], []).
 motherboard_storage(msi_b850_gaming_plus, 4, [2260, 2280, 22110], []).
@@ -166,7 +163,7 @@ motherboard_storage(msi_b660m_mortar, 6, [2242, 2260, 2280], [2242, 2260, 2280])
 motherboard_storage(msi_pro_b650s_wifi, 4, [2260, 2280, 22110], []).
 motherboard_storage(msi_b550m_pro_vdh_wifi, 4, [2242, 2260, 2280], [2242, 2260, 2280]).
 
-% -------------------------- Storage catalog --------------------
+% Storage
 component(samsung_9100_pro_2tb, storage, 'Samsung 9100 PRO 2 TB (MZ-VAP2T0B)', samsung).
 component(samsung_990_pro_2tb, storage, 'Samsung 990 PRO 2 TB (MZ-V9P2T0B)', samsung).
 component(samsung_970_evo_plus_1tb, storage, 'Samsung 970 EVO Plus 1 TB (MZ-V7S1T0BW)', samsung).
@@ -191,9 +188,8 @@ storage_drive(samsung_870_qvo_2tb, 2000, inch_2_5, sata).
 storage_drive(crucial_bx500_1tb, 1000, inch_2_5, sata).
 storage_drive(seagate_barracuda_2tb, 2000, inch_3_5, sata).
 
-% --------------------------- RAM catalog ------------------------
-% DDR generation is the board-memory compatibility criterion. Capacity,
-% speed, timing, and profile remain descriptive catalog information.
+% RAM
+% Only DDR type is checked right now. Capacity, speed and profiles are just info.
 component(corsair_vengeance_ddr5_32, memory, 'Corsair Vengeance DDR5 32GB (2x16GB), 6000 CL30, CMK32GX5M2B6000Z30', corsair).
 component(corsair_vengeance_ddr5_64, memory, 'Corsair Vengeance DDR5 64GB (2x32GB), 6000 CL40, CMK64GX5M2D6000Z40', corsair).
 component(corsair_dominator_ddr5_32, memory, 'Corsair Dominator Titanium DDR5 32GB (2x16GB), 6000 CL30, CMP32GX5M2B6000Z30', corsair).
@@ -225,7 +221,7 @@ memory_timing_cl(corsair_vengeance_ddr4_32, 16). memory_profile(corsair_vengeanc
 memory_timing_cl(crucial_pro_ddr4_32, 22). memory_profile(crucial_pro_ddr4_32, jedec).
 memory_timing_cl(gskill_ripjaws_v_ddr4_32, 16). memory_profile(gskill_ripjaws_v_ddr4_32, intel_xmp_2).
 
-% ---------------------------- GPU catalog -----------------------
+% GPUs
 component(msi_rtx_4060_ventus_2x, gpu, 'MSI GeForce RTX 4060 VENTUS 2X BLACK 8G', msi).
 component(msi_rtx_4070_super_ventus, gpu, 'MSI GeForce RTX 4070 SUPER 12G VENTUS 2X OC', msi).
 component(msi_rtx_4070_ti_super, gpu, 'MSI GeForce RTX 4070 Ti SUPER 16G VENTUS 2X OC', msi).
@@ -236,8 +232,8 @@ component(msi_rtx_5080_ventus, gpu, 'MSI GeForce RTX 5080 16G VENTUS 3X OC', msi
 component(msi_rx_7600_mech, gpu, 'MSI Radeon RX 7600 MECH 2X CLASSIC 8G OC', msi).
 component(gigabyte_rx_7800xt_gaming, gpu, 'Gigabyte Radeon RX 7800 XT GAMING OC 16G', gigabyte).
 component(msi_rx_7900xtx_gaming, gpu, 'MSI Radeon RX 7900 XTX GAMING TRIO CLASSIC 24G', msi).
-% GPU power estimates are entered only when a product-specific source exists.
-% MSI lists 115 W or 120 W; use the upper value for a conservative estimate.
+% Use power numbers from the specific card's specs.
+% MSI lists 115 or 120 W for this one, so use 120.
 gpu_power_for_estimate(msi_rtx_4060_ventus_2x, 120).
 gpu_power_connector(msi_rtx_4060_ventus_2x, pcie_8pin).
 gpu_dimensions_mm(msi_rtx_4060_ventus_2x, 199, 120, 41).
@@ -262,22 +258,18 @@ gpu_power_for_estimate(msi_rx_7900xtx_gaming, 355).
 gpu_power_connector_count(msi_rx_7900xtx_gaming, pcie_8pin, 3).
 gpu_dimensions_mm(msi_rx_7900xtx_gaming, 325, 141, 56).
 
-% ---------------------------- Case catalog ----------------------
+% Cases
 component(corsair_4000d_airflow, case, 'Corsair 4000D Airflow', corsair).
-component(corsair_5000d_airflow, case, 'Corsair 5000D Airflow', corsair).
 component(corsair_7000d_airflow, case, 'Corsair 7000D Airflow', corsair).
 component(nzxt_h5_flow, case, 'NZXT H5 Flow', nzxt).
 component(nzxt_h7_flow, case, 'NZXT H7 Flow (2024)', nzxt).
 component(fractal_pop_air, case, 'Fractal Design Pop Air', fractal_design).
 component(fractal_meshify_2, case, 'Fractal Design Meshify 2', fractal_design).
 component(lian_li_lancool_216, case, 'Lian Li LANCOOL 216', lian_li).
-component(phanteks_nv5, case, 'Phanteks NV5', phanteks).
 component(msi_mag_pano_100r, case, 'MSI MAG PANO 100R PZ', msi).
 case_gpu_clearance_mm(corsair_4000d_airflow, 360). case_cooler_clearance_mm(corsair_4000d_airflow, 170).
-case_gpu_clearance_mm(corsair_5000d_airflow, 420). case_cooler_clearance_mm(corsair_5000d_airflow, 170).
 case_gpu_clearance_mm(corsair_7000d_airflow, 450). case_cooler_clearance_mm(corsair_7000d_airflow, 190).
 case_form_factor_support(corsair_4000d_airflow, atx). case_form_factor_support(corsair_4000d_airflow, micro_atx). case_form_factor_support(corsair_4000d_airflow, mini_itx).
-case_form_factor_support(corsair_5000d_airflow, atx). case_form_factor_support(corsair_5000d_airflow, micro_atx). case_form_factor_support(corsair_5000d_airflow, mini_itx).
 case_form_factor_support(corsair_7000d_airflow, atx). case_form_factor_support(corsair_7000d_airflow, micro_atx). case_form_factor_support(corsair_7000d_airflow, mini_itx).
 case_gpu_clearance_mm(nzxt_h5_flow, 410). case_cooler_clearance_mm(nzxt_h5_flow, 170).
 case_form_factor_support(nzxt_h5_flow, eatx). case_form_factor_support(nzxt_h5_flow, atx). case_form_factor_support(nzxt_h5_flow, micro_atx). case_form_factor_support(nzxt_h5_flow, mini_itx).
@@ -289,12 +281,10 @@ case_gpu_clearance_mm(fractal_meshify_2, 470). case_cooler_clearance_mm(fractal_
 case_form_factor_support(fractal_meshify_2, eatx). case_form_factor_support(fractal_meshify_2, atx). case_form_factor_support(fractal_meshify_2, micro_atx). case_form_factor_support(fractal_meshify_2, mini_itx).
 case_gpu_clearance_mm(lian_li_lancool_216, 392). case_cooler_clearance_mm(lian_li_lancool_216, 180.5).
 case_form_factor_support(lian_li_lancool_216, eatx). case_form_factor_support(lian_li_lancool_216, atx). case_form_factor_support(lian_li_lancool_216, micro_atx). case_form_factor_support(lian_li_lancool_216, mini_itx).
-case_gpu_clearance_mm(phanteks_nv5, 440). case_cooler_clearance_mm(phanteks_nv5, 180).
-case_form_factor_support(phanteks_nv5, eatx). case_form_factor_support(phanteks_nv5, atx). case_form_factor_support(phanteks_nv5, micro_atx). case_form_factor_support(phanteks_nv5, mini_itx).
 case_gpu_clearance_mm(msi_mag_pano_100r, 400). case_cooler_clearance_mm(msi_mag_pano_100r, 166).
 case_form_factor_support(msi_mag_pano_100r, atx). case_form_factor_support(msi_mag_pano_100r, micro_atx). case_form_factor_support(msi_mag_pano_100r, mini_itx).
 
-% ------------------------------ PSU catalog ---------------------
+% PSUs
 component(seasonic_focus_gx_750, psu, 'Seasonic FOCUS GX-750', seasonic).
 component(seasonic_focus_gx_850, psu, 'Seasonic FOCUS GX-850', seasonic).
 component(seasonic_focus_gx_1000, psu, 'Seasonic FOCUS GX-1000', seasonic).
@@ -304,20 +294,16 @@ component(corsair_rm750e, psu, 'Corsair RM750e', corsair).
 component(corsair_rm850x, psu, 'Corsair RM850x', corsair).
 component(corsair_rm1000x, psu, 'Corsair RM1000x', corsair).
 component(be_quiet_pure_power_12m_750, psu, 'be quiet! Pure Power 12 M 750W', be_quiet).
-component(be_quiet_pure_power_12m_850, psu, 'be quiet! Pure Power 12 M 850W', be_quiet).
 component(msi_mpg_a850g_pcie5, psu, 'MSI MPG A850G PCIE5', msi).
 component(msi_mpg_a1000g_pcie5, psu, 'MSI MPG A1000G PCIE5', msi).
 component(corsair_sf750_sfx, psu, 'Corsair SF750 750W SFX', corsair).
 component(coolermaster_v_sfx_gold_850, psu, 'Cooler Master V SFX Gold 850 ATX 3.1', cooler_master).
-component(silverstone_sx1000r_platinum, psu, 'SilverStone SX1000R Platinum 1000W SFX-L', silverstone).
-component(silverstone_sx1000_lpt, psu, 'SilverStone SX1000 Platinum (SST-SX1000-LPT) 1000W SFX-L', silverstone).
 psu_wattage(seasonic_focus_gx_750, 750). psu_wattage(seasonic_focus_gx_850, 850). psu_wattage(seasonic_focus_gx_1000, 1000).
 psu_wattage(seasonic_focus_gx_550, 550). psu_wattage(seasonic_focus_gx_650, 650).
 psu_wattage(corsair_rm750e, 750). psu_wattage(corsair_rm850x, 850). psu_wattage(corsair_rm1000x, 1000).
-psu_wattage(be_quiet_pure_power_12m_750, 750). psu_wattage(be_quiet_pure_power_12m_850, 850).
+psu_wattage(be_quiet_pure_power_12m_750, 750).
 psu_wattage(msi_mpg_a850g_pcie5, 850). psu_wattage(msi_mpg_a1000g_pcie5, 1000).
 psu_wattage(corsair_sf750_sfx, 750). psu_wattage(coolermaster_v_sfx_gold_850, 850).
-psu_wattage(silverstone_sx1000r_platinum, 1000). psu_wattage(silverstone_sx1000_lpt, 1000).
 psu_form_factor(seasonic_focus_gx_550, atx). psu_length_mm(seasonic_focus_gx_550, 140).
 psu_form_factor(seasonic_focus_gx_650, atx). psu_length_mm(seasonic_focus_gx_650, 140).
 psu_form_factor(seasonic_focus_gx_750, atx). psu_length_mm(seasonic_focus_gx_750, 140).
@@ -327,15 +313,12 @@ psu_form_factor(corsair_rm750e, atx). psu_length_mm(corsair_rm750e, 140).
 psu_form_factor(corsair_rm850x, atx). psu_length_mm(corsair_rm850x, 160).
 psu_form_factor(corsair_rm1000x, atx). psu_length_mm(corsair_rm1000x, 180).
 psu_form_factor(be_quiet_pure_power_12m_750, atx). psu_length_mm(be_quiet_pure_power_12m_750, 160).
-psu_form_factor(be_quiet_pure_power_12m_850, atx). psu_length_mm(be_quiet_pure_power_12m_850, 160).
 psu_form_factor(msi_mpg_a850g_pcie5, atx). psu_length_mm(msi_mpg_a850g_pcie5, 150).
 psu_form_factor(msi_mpg_a1000g_pcie5, atx). psu_length_mm(msi_mpg_a1000g_pcie5, 150).
 psu_form_factor(corsair_sf750_sfx, sfx). psu_length_mm(corsair_sf750_sfx, 100).
 psu_form_factor(coolermaster_v_sfx_gold_850, sfx). psu_length_mm(coolermaster_v_sfx_gold_850, 100).
-psu_form_factor(silverstone_sx1000r_platinum, sfx_l). psu_length_mm(silverstone_sx1000r_platinum, 130).
-psu_form_factor(silverstone_sx1000_lpt, sfx_l). psu_length_mm(silverstone_sx1000_lpt, 130).
 
-% ----------------------------- Cooler catalog -------------------
+% Coolers
 component(noctua_nh_d15, cooler, 'Noctua NH-D15', noctua).
 component(noctua_nh_u12a, cooler, 'Noctua NH-U12A', noctua).
 component(noctua_nh_u12s, cooler, 'Noctua NH-U12S', noctua).
@@ -346,6 +329,7 @@ component(be_quiet_dark_rock_pro_5, cooler, 'be quiet! Dark Rock Pro 5', be_quie
 component(arctic_liquid_freezer_iii_240, cooler, 'ARCTIC Liquid Freezer III 240', arctic).
 component(corsair_h100i_elite_capellix_xt, cooler, 'Corsair iCUE H100i Elite Capellix XT', corsair).
 component(msi_mag_coreliquid_360r_v2, cooler, 'MSI MAG CORELIQUID 360R V2', msi).
+
 cooler_height_mm(noctua_nh_d15, 168).
 cooler_type(noctua_nh_d15, air).
 cooler_socket_support(noctua_nh_d15, am5). cooler_socket_support(noctua_nh_d15, am4).
@@ -378,8 +362,7 @@ cooler_socket_support(be_quiet_dark_rock_pro_5, am5).
 cooler_socket_support(be_quiet_dark_rock_pro_5, am4).
 cooler_socket_support(be_quiet_dark_rock_pro_5, lga1700).
 
-% AIO radiator size is the nominal class; fit also depends on the case's
-% supported mounting position and actual radiator thickness/length.
+% A 240 mm label isn't the whole fit check; mount position and thickness matter too.
 cooler_type(arctic_liquid_freezer_iii_240, liquid).
 cooler_radiator_size_mm(arctic_liquid_freezer_iii_240, 240).
 cooler_radiator_dimensions_mm(arctic_liquid_freezer_iii_240, 277, 120, 38).
@@ -399,7 +382,7 @@ cooler_socket_support(msi_mag_coreliquid_360r_v2, am5).
 cooler_socket_support(msi_mag_coreliquid_360r_v2, am4).
 cooler_socket_support(msi_mag_coreliquid_360r_v2, lga1700).
 
-% ----------------------- Additional rule helpers ----------------
+% Extra helpers
 memory_board_check(MemoryId, Board, Result) :-
     (   atom(MemoryId), memory(MemoryId, Type, _, _)
     ->  memory_board_check(Type, _, Board, Result)
@@ -428,7 +411,7 @@ motherboard_socket(msi_b550m_pro_vdh_wifi, am4).
 motherboard_form_factor(msi_b550m_pro_vdh_wifi, micro_atx).
 motherboard_memory(msi_b550m_pro_vdh_wifi, ddr4).
 motherboard_max_memory_gb(msi_b550m_pro_vdh_wifi, 128).
-% Verify individual CPU models against the motherboard's manufacturer support list.
+% Still need to check specific CPUs against the board's support list.
 motherboard_supported_cpu_series(msi_b550m_pro_vdh_wifi, ryzen_3000).
 motherboard_supported_cpu_series(msi_b550m_pro_vdh_wifi, ryzen_5000).
 
@@ -443,9 +426,8 @@ case_gpu_clearance_mm(msi_mag_forge_112r, 330).
 case_cooler_clearance_mm(msi_mag_forge_112r, 160).
 
 % case_radiator_support(Case, MountPosition, NominalRadiatorSizeMm).
-% A liquid cooler fits if its nominal size is supported at any one position.
-% Position-specific thickness, RAM, GPU, and simultaneous-mount restrictions
-% are not evaluated by this catalog-level check.
+% For now, any supported mount with the matching size counts as a pass.
+% Not checking thickness or conflicts with RAM, GPU and other mounts yet.
 case_radiator_support_known(msi_mag_forge_112r).
 case_radiator_support(msi_mag_forge_112r, front, 120).
 case_radiator_support(msi_mag_forge_112r, front, 140).
@@ -460,15 +442,6 @@ case_radiator_support(corsair_4000d_airflow, front, 360).
 case_radiator_support(corsair_4000d_airflow, top, 240).
 case_radiator_support(corsair_4000d_airflow, top, 280).
 case_radiator_support(corsair_4000d_airflow, rear, 120).
-case_radiator_support_known(corsair_5000d_airflow).
-case_radiator_support(corsair_5000d_airflow, front, 240).
-case_radiator_support(corsair_5000d_airflow, front, 280).
-case_radiator_support(corsair_5000d_airflow, front, 360).
-case_radiator_support(corsair_5000d_airflow, top, 280).
-case_radiator_support(corsair_5000d_airflow, top, 360).
-case_radiator_support(corsair_5000d_airflow, rear, 120).
-case_radiator_support(corsair_5000d_airflow, motherboard_tray, 240).
-case_radiator_support(corsair_5000d_airflow, motherboard_tray, 360).
 case_radiator_support_known(corsair_7000d_airflow).
 case_radiator_support(corsair_7000d_airflow, front, 420).
 case_radiator_support(corsair_7000d_airflow, front, 480).
@@ -533,15 +506,6 @@ case_radiator_support(lian_li_lancool_216, top, 240).
 case_radiator_support(lian_li_lancool_216, top, 280).
 case_radiator_support(lian_li_lancool_216, top, 360).
 case_radiator_support(lian_li_lancool_216, bottom, 240).
-case_radiator_support_known(phanteks_nv5).
-case_radiator_support(phanteks_nv5, top, 120).
-case_radiator_support(phanteks_nv5, top, 240).
-case_radiator_support(phanteks_nv5, top, 360).
-case_radiator_support(phanteks_nv5, side, 120).
-case_radiator_support(phanteks_nv5, side, 240).
-case_radiator_support(phanteks_nv5, side, 360).
-case_radiator_support(phanteks_nv5, rear, 120).
-
 case_radiator_support_known(msi_mag_pano_100r).
 case_radiator_support(msi_mag_pano_100r, top, 120).
 case_radiator_support(msi_mag_pano_100r, top, 240).
@@ -554,11 +518,10 @@ case_radiator_support(msi_mag_pano_100r, bottom, 120).
 case_radiator_support(msi_mag_pano_100r, bottom, 240).
 case_radiator_support(msi_mag_pano_100r, bottom, 360).
 
-% Product references and retrieval dates are maintained in REFERENCES.md.
+% Source links are in docs/REFERENCES.md.
 
-% ------------------------ PSU sizing estimate -------------------
-% Intel inputs use manufacturer Maximum Turbo Power; AMD inputs use default
-% TDP from AMD product specifications as a consistent estimate input.
+% PSU estimate
+% Intel uses Maximum Turbo Power, AMD uses default TDP from the specs.
 cpu_power_for_estimate(amd_ryzen_5_9600x, 65).
 cpu_power_for_estimate(amd_ryzen_7_9700x, 65).
 cpu_power_for_estimate(amd_ryzen_9_9900x, 120).
@@ -586,7 +549,7 @@ cpu_power_for_estimate(intel_core_i9_14900kf, 253).
 cpu_power_for_estimate(ryzen_5_7600, 65).
 cpu_power_for_estimate(ryzen_5_5600, 65).
 
-% Adjustable allowance for motherboard, RAM, storage, fans, and other devices.
+% Extra power for the board, RAM, drives, fans, etc.
 other_system_power_allowance_w(100).
 psu_headroom_factor(1.2).
 
@@ -598,8 +561,8 @@ estimated_system_power(Cpu, Gpu, EstimatedDrawW, RecommendedW) :-
     EstimatedDrawW is CpuW + GpuW + OtherW,
     RecommendedW is ceiling(EstimatedDrawW * Factor).
 
-% Check total-build estimated wattage against the selected PSU rating.
-% Missing CPU or GPU power returns needs_verification.
+% Compare the estimate to the PSU's wattage.
+% Missing CPU/GPU power means needs_verification, not a pass.
 psu_wattage_check(Cpu, Gpu, Psu, sufficient(RequiredW)) :-
     estimated_system_power(Cpu, Gpu, _, RequiredW),
     psu_wattage(Psu, RatedW), RatedW >= RequiredW, !.
@@ -618,7 +581,7 @@ lowest_recommended_psu(Cpu, Gpu, Psu, RequiredW) :-
           (psu_wattage(Candidate, RatedW), RatedW >= RequiredW),
           [_-Psu|_]).
 
-% Compatibility checks. `unknown` is returned if required specifications are absent.
+% The actual checks. Missing specs should come back as unknown.
 cpu_board_check(Cpu, Board, compatible) :-
     cpu_socket(Cpu, Socket), motherboard_socket(Board, Socket), !.
 cpu_board_check(Cpu, Board, incompatible) :-
@@ -679,8 +642,8 @@ cooler_cpu_check(Cooler, Cpu, incompatible) :-
     cooler_socket_support(Cooler, _), cpu_socket(Cpu, _), !.
 cooler_cpu_check(_, _, needs_verification).
 
-% Check a single drive for a suitable port or M.2 slot. PCIe generation and
-% lane count affect speed. The compatibility check uses protocol and size.
+% One drive at a time. Check the connection type and size.
+% PCIe generation and lanes affect speed, but aren't checked here.
 storage_board_check(Drive, Board, Result) :-
     (   atom(Drive), atom(Board),
         storage_drive(Drive, _, FormFactor, Interface),
@@ -702,8 +665,8 @@ storage_connection_available(inch_3_5, sata, SataPorts, _, _) :-
     SataPorts > 0.
 
 % full_build_check(+Build, -Verdict, -Checks)
-% Use none for an unselected part. build/7 is shorthand for no storage.
-% Checks contains check(Name, Result) terms for the caller to present.
+% none means nothing selected. build/7 is the version without storage.
+% Send back check(Name, Result) terms for Python to display.
 full_build_check(build(Cpu, Board, Ram, Gpu, Cooler, Case, Psu), Verdict, Checks) :-
     full_build_check(build(Cpu, Board, Ram, Gpu, Cooler, Case, Psu, none), Verdict, Checks).
 full_build_check(build(Cpu, Board, Ram, Gpu, Cooler, Case, Psu, Storage), Verdict, Checks) :-
@@ -758,4 +721,4 @@ build_verdict(Checks, Verdict) :-
     ;   Verdict = compatible
     ).
 
-% Add missing facts only from official product pages/manuals/support lists.
+% Check official specs before adding more facts.
