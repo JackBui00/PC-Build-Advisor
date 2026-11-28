@@ -14,6 +14,7 @@
 :- discontiguous case_radiator_support/3.
 :- discontiguous case_radiator_support_known/1.
 :- discontiguous component/4.
+:- discontiguous component_price/5.
 :- discontiguous cooler_height_mm/2.
 :- discontiguous cooler_radiator_dimensions_mm/4.
 :- discontiguous cooler_radiator_size_mm/2.
@@ -330,6 +331,176 @@ component(arctic_liquid_freezer_iii_240, cooler, 'ARCTIC Liquid Freezer III 240'
 component(corsair_h100i_elite_capellix_xt, cooler, 'Corsair iCUE H100i Elite Capellix XT', corsair).
 component(msi_mag_coreliquid_360r_v2, cooler, 'MSI MAG CORELIQUID 360R V2', msi).
 
+% Saved US retail prices
+% Amounts are in cents, with the date and link kept alongside them.
+% Prices can change with stock, shipping and sales.
+% Recheck search-page links before treating them as an actual offer.
+% No component_price fact means no verified retail offer in this snapshot.
+% component_price(ComponentId, USD_cents, Retailer, ObservedDate, SourceURL).
+component_price(ryzen_5_7600, 16999, micro_center_us, '2026-11-25', 'https://www.microcenter.com/product/674517/amd-ryzen-5-7600-raphael-am5-38ghz-6-core-boxed-processor-wraith-stealth-cooler-included?rd=1').
+component_price(ryzen_5_7600, 27856, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100006519+100&d=CPU%3A+AMD+Ryzen+5+7600').
+component_price(msi_rtx_5070_ventus, 89999, newegg_us, '2026-11-25', 'https://www.newegg.com/msi-rtx-5070-12g-ventus-2x-oc-geforce-rtx-5070-12gb-graphics-card-double-fans/p/N82E16814137943').
+component_price(corsair_vengeance_ddr5_32, 59999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?d=corsair+vengeance+ddr5+32gb+6000+cl30').
+component_price(corsair_vengeance_ddr5_32, 64499, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100006650+100&d=corsair+vengeance+ddr5+32gb+6000+cl30').
+component_price(corsair_rm750e, 8999, newegg_us, '2026-11-25', 'https://www.newegg.com/corsair-rmx-series-atx-3-1-compatible-750-w-cybenetics-gold-power-supply-black-rm750e/p/N82E16817139339?Item=N82E16817139339').
+component_price(samsung_9100_pro_2tb, 39999, micro_center_us, '2026-11-25', 'https://www.microcenter.com/search/search_results.aspx?fq=brand%3ASamsung&osfs=false&osfs=true&storeid=175').
+component_price(samsung_9100_pro_2tb, 39999, newegg_us, '2026-11-25', 'https://www.newegg.com/samsung-2tb-9100-pro-nvme-2-0/p/N82E16820147903?Item=N82E16820147903').
+component_price(samsung_9100_pro_2tb, 39999, best_buy_us, '2026-11-25', 'https://www.bestbuy.com/product/samsung-9100-pro-2tb-internal-ssd-pcie-gen-5x4-nvme-speeds-up-to-14700-mb-s/6618928').
+component_price(kingston_nv3_1tb, 13999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100006519+100&d=Kingston+NV3+1+TB+M.2-2280+PCIe+4.0+X4+NVME+Solid+State+Drive').
+component_price(ryzen_5_5600, 14499, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100006519&d=Ryzen').
+component_price(amd_ryzen_5_9600x, 19999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100006519&d=Ryzen').
+component_price(amd_ryzen_9_9900x, 37900, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100007671+50001028+601350562+601350561+8000').
+component_price(amd_ryzen_9_9950x, 54900, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100007671+50001028+601350562+601350561+8000').
+component_price(amd_ryzen_7_7800x3d, 34599, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100007671+120002&d=Ryzen').
+component_price(amd_ryzen_7_5800x3d, 34900, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=601301402+100007671+601350562+601350561&d=AMD+Ryzen').
+component_price(amd_ryzen_5_5600x, 15900, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100007671+50001028+4131+601294614').
+component_price(amd_ryzen_5_7600x, 16999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100+100007671&d=7000+series+amd+cpus&isdeptsrh=1').
+component_price(amd_ryzen_7_7700, 19999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100+100007671&d=7000+series+amd+cpus&isdeptsrh=1').
+component_price(amd_ryzen_9_7950x, 34977, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100+100007671&d=7000+series+amd+cpus&isdeptsrh=1').
+component_price(intel_core_i9_14900k, 45900, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100+100007671&d=intel+cpus&isdeptsrh=1').
+component_price(intel_core_i7_12700k, 29799, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100+100007671&d=intel+cpus&isdeptsrh=1').
+component_price(intel_core_i3_12100, 14583, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100+100007671&d=lga+1700+processor&isdeptsrh=1').
+component_price(intel_core_i5_12600k, 24799, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100+100007671&d=lga+1700+processor&isdeptsrh=1').
+component_price(intel_core_i5_14600k, 24899, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?cm_sp=KeywordRelated-_-INFOCARD-_-i5-14600+intel-_-i5-14600&d=i5-14600').
+component_price(intel_core_i5_14600kf, 23208, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?cm_sp=KeywordRelated-_-INFOCARD-_-i5-14600+intel-_-i5-14600&d=i5-14600').
+component_price(intel_core_i7_14700k, 39099, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100007671+601295136&msockid=055c8f5c28b065223c13991129b96483').
+component_price(intel_core_i7_14700kf, 35999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100007671+601295136&msockid=055c8f5c28b065223c13991129b96483').
+component_price(intel_core_i9_14900kf, 46999, newegg_us, '2026-11-26', 'https://www.newegg.com/intel-core-i9-14th-gen-core-i9-14900kf-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118464?item=N82E16819118464&source=region').
+component_price(intel_core_i5_13600k, 26809, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?d=i5-13600k+intel&page=1').
+component_price(intel_core_i7_13700k, 44697, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?d=%28Intel+Core+i7-13700K+-+Core+i7+13th+Gen+Raptor+Lake+16-Core+LGA+1700+125W+Intel+UHD+Graphics+770+Desktop+CPU+Processor+-+BX8071513700K&page=1').
+component_price(intel_core_i3_14100, 14914, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100007671+50001157+601295137').
+component_price(msi_b850_gaming_plus, 16899, micro_center_us, '2026-11-25', 'https://www.microcenter.com/search/search_results.aspx?fq=category%3AMotherboards%7C122%2Cbrand%3AAMD+OR+EKWB+OR+MSI&storeid=175').
+component_price(msi_b650_tomahawk, 16999, micro_center_us, '2026-11-25', 'https://www.microcenter.com/search/search_results.aspx?fq=category%3AMotherboards%7C122%2Cbrand%3AMSI&showfullsite=false&storeid=151').
+component_price(msi_b550m_pro_vdh_wifi, 8999, newegg_us, '2026-11-25', 'https://www.newegg.com/msi-b550m-pro-vdh-wifi-micro-atx-amd-motherboard-amd-b550-am4/p/N82E16813144331').
+component_price(msi_z790_gaming_plus, 20786, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?cm_sp=KeywordRelated-_-INFOCARD-_-msi+z490-_-msi+z790&d=msi+z790').
+component_price(msi_pro_b650s_wifi, 14399, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?d=MSI+PRO+B650-S+WIFI+ATX+AM5+Motherboard').
+component_price(msi_mag_x870_tomahawk, 21999, newegg_us, '2026-11-25', 'https://www.newegg.com/msi-mag-x870-tomahawk-wifi-atx-motherboard-amd-x870-am5/p/N82E16813144667?Item=N82E16813144667').
+component_price(msi_x870e_carbon, 38999, newegg_us, '2026-11-25', 'https://www.newegg.com/msi-mpg-x870e-carbon-wifi-atx-motherboard-amd-x870e-am5/p/N82E16813144666?Item=N82E16813144666').
+component_price(msi_z790_tomahawk_wifi_ddr4, 28897, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?cm_sp=KeywordRelated-_-INFOCARD-_-msi+z490-_-msi+z790&d=msi+z790').
+component_price(msi_z790_pro_p, 19899, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?cm_sp=KeywordRelated-_-INFOCARD-_-msi+z490-_-msi+z790&d=msi+z790').
+component_price(samsung_990_pro_2tb, 38999, best_buy_us, '2026-11-25', 'https://www.bestbuy.com/site/searchpage.jsp?id=pcat17071&st=samsung+990+pro+ssd+2tb').
+component_price(samsung_970_evo_plus_1tb, 33399, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100011693+50001077+600038497+600038493').
+component_price(samsung_870_evo_1tb, 34999, best_buy_us, '2026-11-25', 'https://www.bestbuy.com/site/hard-drives/internal-solid-state-drives/pcmcat1538498095184.c').
+component_price(corsair_vengeance_ddr5_64, 102999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=120001&d=6000+ddr5+32+gb').
+component_price(gskill_flare_x5_ddr5_32, 53999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=120001&d=6000+ddr5+32+gb').
+component_price(nzxt_h5_flow, 9499, best_buy_us, '2026-11-25', 'https://www.bestbuy.com/site/searchpage.jsp?browsedCategory=abcat0507006&cp=30&id=pcat17071&st=categoryid%24abcat0507006').
+component_price(nzxt_h7_flow, 6999, best_buy_us, '2026-11-25', 'https://www.bestbuy.com/site/searchpage.jsp?browsedCategory=abcat0507006&cp=30&id=pcat17071&st=categoryid%24abcat0507006').
+component_price(fractal_pop_air, 11081, best_buy_us, '2026-11-25', 'https://www.bestbuy.com/site/searchpage.jsp?browsedCategory=abcat0507006&cp=30&id=pcat17071&st=categoryid%24abcat0507006').
+component_price(lian_li_lancool_216, 9999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100007583+4131+50001315+50001459+50001333+50001375+50001312+50002120+50060115+50001379+601438890+600545969+600546033').
+component_price(thermalright_peerless_assassin_120_se, 4790, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100168389&d=cpu+cooler&isdeptsrh=1&page=1').
+component_price(be_quiet_dark_rock_pro_5, 7990, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100168389&d=cpu+cooler&isdeptsrh=1&page=1').
+component_price(noctua_nh_u12a, 11995, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100006648+100&d=CPU+COOLER').
+component_price(wd_black_sn850x_2tb, 37900, newegg_us, '2026-11-25', 'https://www.newegg.com/western-digital-2tb-black-sn850x-nvme/p/20-250-247?Item=20-250-247').
+component_price(crucial_bx500_1tb, 19500, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100011693&d=crucial+bx500+1tb&isdeptsrh=1').
+component_price(seagate_barracuda_2tb, 14999, newegg_us, '2026-11-25', 'https://www.newegg.com/seagate-barracuda-st2000dm008-2tb-for-daily-computing-7200-rpm/p/N82E16822184773?Item=N82E16822184773').
+component_price(gigabyte_rx_7800xt_gaming, 75736, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100&d=gigabyte+radeon+rx+7800+xt+gaming+oc&page=1').
+
+component_price(msi_mag_forge_112r, 7999, newegg_us, '2026-11-25', 'https://www.newegg.com/msi-atx-mid-tower-mag-series-abs-plastic-spcc-steel-tempered-glass-computer-case-black-mag-forge-112r/p/N82E16811320053?Item=9SIC85KM769543').
+component_price(wd_blue_sa510_m2_1tb, 17800, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100&d=WD+Blue+SA510+1TB').
+component_price(corsair_4000d_airflow, 10499, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?d=corsair+4000d+airflow+mid-tower').
+component_price(corsair_7000d_airflow, 26999, best_buy_us, '2026-11-25', 'https://www.bestbuy.com/site/searchpage.jsp?browsedCategory=pcmcat1611176080563&id=pcat17071&qp=features_facet%3DFeatures~No+Assembly+Required&st=pcmcat1611176080563_categoryid%24abcat0507006').
+component_price(corsair_rm850x, 14699, newegg_us, '2026-11-25', 'https://www.newegg.com/corsair-rmx-series-atx-3-1-compatible-850-w-cybenetics-gold-power-supply-black-rm850x/p/N82E16817139333?item=N82E16817139333').
+component_price(msi_mpg_a850g_pcie5, 8999, newegg_us, '2026-11-25', 'https://www.newegg.com/msi-atx-atx-3-0-compatible-850-w-80-plus-gold-certified-power-supply-black-mpg-a850g-pcie5/p/N82E16817701017?Item=N82E16817701017').
+component_price(noctua_nh_d15, 10995, newegg_us, '2026-11-25', 'https://www.newegg.com/noctua-nh-d15/p/N82E16835608045?Description=noctura&cm_re=noctura-_-35-608-045-_-Product').
+component_price(arctic_liquid_freezer_iii_240, 17927, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100161348&d=arctic+240&isdeptsrh=1').
+component_price(corsair_dominator_ddr5_32, 69499, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100+100007611&d=Corsair+Dominator+Titanium+32GB+%282x16%29+DDR5-6000&isdeptsrh=1').
+component_price(msi_b660m_mortar, 17091, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100007627&d=MSI+MAG+B660M&isdeptsrh=1&page=1').
+component_price(msi_b760_gaming_plus, 25099, newegg_us, '2026-11-25', 'https://www.newegg.com/p/3C6-008M-003N2').
+component_price(crucial_pro_ddr5_32, 55999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100&d=Crucial+Pro+DDR5+RAM+32GB+Kit').
+component_price(crucial_pro_ddr5_64, 119850, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?N=100&d=Crucial+Pro+DDR5+64GB+Kit').
+component_price(gskill_trident_z5_ddr5_32, 55999, newegg_us, '2026-11-25', 'https://www.newegg.com/g-skill-trident-z5-rgb-series-32gb-ddr5-6000-cas-latency-cl36-desktop-memory-black/p/N82E16820374351?Item=N82E16820374351').
+component_price(corsair_vengeance_ddr4_32, 24999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?d=Corsair+Vengeance+LPX+DDR4+32GB+3200').
+component_price(crucial_pro_ddr4_32, 26599, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?d=Crucial+Pro+DDR4+32GB+3200').
+component_price(gskill_ripjaws_v_ddr4_32, 22999, newegg_us, '2026-11-25', 'https://www.newegg.com/p/pl?d=G.Skill+Ripjaws+V+DDR4+32GB+3200').
+% Amazon offer found through a live retailer stock tracker (checked 2026-11-25).
+component_price(msi_mag_pano_100r, 9999, amazon_us, '2026-11-25', 'https://pccase.live/cases/msi-mag-pano-100r-pz-project-zero-mid-tower').
+% Completed-sale history is kept separate from current buyable offers.
+% Exact sale records retain condition and currency. Market estimates below are
+% recent model-family eBay medians, with sample count and tracker source recorded.
+% GPU medians identify the chip family, not the specific MSI board variant, and
+% are used only when we do not have a verified current retail offer.
+% component_sold_price(ComponentId, AmountInMinorUnits, Currency, SoldDate, Condition, ListingURL).
+% component_sold_market_estimate(ComponentId, AmountInMinorUnits, Currency, AsOfDate, Condition, SampleCount, SourceURL).
+component_sold_market_estimate(msi_rtx_4070_super_ventus, 71300, usd, '2026-11-25', used, 51, 'https://gpusold.com/gpu/rtx-4070-super').
+component_sold_market_estimate(msi_rtx_4070_ti_super, 100000, usd, '2026-11-25', used, 55, 'https://gpusold.com/gpu/rtx-4070-ti-super').
+component_sold_market_estimate(msi_rtx_4080_super, 131200, usd, '2026-11-25', used, 27, 'https://gpusold.com/gpu/rtx-4080-super').
+component_sold_market_estimate(msi_rx_7900xtx_gaming, 121600, usd, '2026-11-25', used, 63, 'https://gpusold.com/best/used-gpu-under-1500').
+component_sold_price(samsung_870_qvo_2tb, 16000, usd, '2026-09-08', used, 'https://www.ebay.com/itm/188882499031').
+component_sold_price(ryzen_5_5600, 11300, usd, '2026-09-24', used, 'https://www.ebay.com/itm/128084730774').
+component_sold_price(ryzen_5_5600, 10500, usd, '2026-09-22', new, 'https://www.ebay.com/itm/287602634600').
+component_sold_price(amd_ryzen_7_9700x, 22900, usd, '2026-09-25', used, 'https://www.ebay.com/itm/377520838119').
+component_sold_price(amd_ryzen_7_9700x, 25999, usd, '2026-09-22', open_box, 'https://www.ebay.com/itm/227533078360').
+component_sold_price(amd_ryzen_7_9700x, 22500, usd, '2026-10-03', used, 'https://www.ebay.com/itm/206595871485').
+component_sold_price(amd_ryzen_3_4100, 3999, usd, '2026-09-17', used, 'https://www.ebay.com/itm/326869888014').
+component_sold_price(msi_b550_tomahawk, 9999, usd, '2026-10-08', used, 'https://www.ebay.com/itm/920015272993').
+component_sold_price(msi_b550_tomahawk, 11500, usd, '2026-09-23', new, 'https://www.ebay.com/itm/257735335740').
+component_sold_price(msi_pro_b760m_a_wifi_ddr4, 11800, usd, '2026-09-20', open_box, 'https://www.ebay.com/itm/800682803215').
+component_sold_price(msi_rtx_4060_ventus_2x, 32800, usd, '2026-09-23', used, 'https://www.ebay.com/itm/327366898922').
+component_sold_price(msi_rtx_5080_ventus, 149800, usd, '2026-10-15', used, 'https://www.ebay.com/itm/366713342123').
+component_sold_price(fractal_meshify_2, 7000, usd, '2026-07-21', used, 'https://www.ebay.ie/itm/257621402858').
+component_sold_price(seasonic_focus_gx_750, 6479, usd, '2026-09-24', used, 'https://www.ebay.com/itm/800677231886').
+component_sold_price(seasonic_focus_gx_850, 7499, usd, '2026-10-02', open_box, 'https://www.ebay.com/itm/318844479761').
+component_sold_price(seasonic_focus_gx_1000, 8000, usd, '2026-09-29', used, 'https://www.ebay.com/itm/366690926105').
+component_sold_price(seasonic_focus_gx_550, 4999, usd, '2026-09-27', used, 'https://www.ebay.com/itm/318844424556').
+component_sold_price(seasonic_focus_gx_650, 4499, usd, '2026-11-04', used, 'https://www.ebay.com/itm/227587244875').
+component_sold_price(corsair_rm1000x, 9995, usd, '2026-09-24', refurbished, 'https://www.ebay.com/itm/117055596432').
+component_sold_price(msi_mpg_a1000g_pcie5, 5999, usd, '2026-11-18', used, 'https://www.ebay.com/itm/377628870169').
+component_sold_price(coolermaster_v_sfx_gold_850, 9500, usd, '2026-09-27', open_box, 'https://www.ebay.com/itm/278412716223').
+component_sold_price(deepcool_ak620, 4750, usd, '2026-09-07', new, 'https://www.ebay.com/itm/358692522821').
+component_sold_price(corsair_h100i_elite_capellix_xt, 3499, usd, '2026-09-10', used, 'https://www.ebay.com/itm/336763659351').
+component_sold_price(msi_mag_coreliquid_360r_v2, 9900, usd, '2026-10-17', open_box, 'https://www.ebay.com/itm/206147029357').
+% Additional exact-model sold listings found on eBay during the follow-up check.
+component_sold_price(amd_ryzen_3_3100, 3250, usd, '2026-06-25', used, 'https://www.ebay.com/itm/206369015332').
+component_sold_price(be_quiet_pure_power_12m_750, 7295, usd, '2026-08-21', used, 'https://www.ebay.com/itm/257392819862').
+component_sold_price(corsair_sf750_sfx, 8900, usd, '2026-09-21', used, 'https://www.ebay.com/itm/307184748420').
+% This sale was the NH-U12S SE-AM4 variant (same cooler, AM4-only bundle).
+component_sold_price(noctua_nh_u12s, 4000, usd, '2026-06-02', used, 'https://www.ebay.com/itm/206114017220').
+% Confirmed peer-to-peer sales; dates below are the post dates when the seller
+% confirmed the sale, and amounts are shipped prices when the post says so.
+component_sold_price(msi_rtx_4090_suprim, 185000, usd, '2025-09-30', used, 'https://www.reddit.com/r/hardwareswap/comments/1nuet4l/usatx_h_msi_rtx_4090_suprim_x_24g_warranty_until/').
+component_sold_price(msi_rx_7600_mech, 22000, usd, '2024-03-13', used, 'https://www.reddit.com/r/hardwareswap/comments/1bdj6s4/usacah_rtx_4090_7800_xt_4070_6800_xt_4060_ti_16gb/').
+
+% YYYY-MM-DD dates sort in order. Other fields settle ties on the same day.
+latest_component_sold_price(Id, Amount, Currency, Date, Condition, URL) :-
+    setof(SoldDate-sale(SoldAmount, SoldCurrency, SoldCondition, SoldURL),
+          component_sold_price(Id, SoldAmount, SoldCurrency, SoldDate, SoldCondition, SoldURL),
+          Sales),
+    last(Sales, Date-sale(Amount, Currency, Condition, URL)).
+
+% Try retail first, then a market estimate, then the last sale we have.
+component_budget_estimate(Id, Amount, usd, current_retail, Date, available, URL) :-
+    cheapest_component_price(Id, Amount, _, Date, URL).
+component_budget_estimate(Id, Amount, Currency, ebay_sold_market, Date, Condition, URL) :-
+    setof(AsOf-Count-estimate(Value, Unit, ItemCondition, Source),
+          component_sold_market_estimate(Id, Value, Unit, AsOf, ItemCondition, Count, Source),
+          Estimates),
+    \+ component_price(Id, _, _, _, _),
+    last(Estimates, Date-_-estimate(Amount, Currency, Condition, URL)).
+component_budget_estimate(Id, Amount, Currency, ebay_sold, Date, Condition, URL) :-
+    latest_component_sold_price(Id, Amount, Currency, Date, Condition, URL),
+    \+ component_price(Id, _, _, _, _),
+    \+ component_sold_market_estimate(Id, _, _, _, _, _, _).
+
+% Cheapest first. If tied, use the newer date, then retailer and URL.
+cheapest_component_price(Id, Cents, Retailer, Date, URL) :-
+    setof(Amount, Store^Observed^Link^component_price(Id, Amount, Store, Observed, Link),
+          [Lowest|_]),
+    setof(OfferDate-OfferRetailer-OfferURL,
+          component_price(Id, Lowest, OfferRetailer, OfferDate, OfferURL),
+          Offers),
+    last(Offers, Date-Retailer-URL),
+    Cents = Lowest.
+
+% One price status per part, using that same order above.
+component_price_status(Id, Status) :-
+    component(Id, _, _, _),
+    (   component_price(Id, _, _, _, _)
+    ->  SelectedStatus = priced
+    ;   component_budget_estimate(Id, _, _, _, _, _, _)
+    ->  SelectedStatus = sold_estimate
+    ;   SelectedStatus = unverified
+    ),
+    Status = SelectedStatus.
 cooler_height_mm(noctua_nh_d15, 168).
 cooler_type(noctua_nh_d15, air).
 cooler_socket_support(noctua_nh_d15, am5). cooler_socket_support(noctua_nh_d15, am4).
