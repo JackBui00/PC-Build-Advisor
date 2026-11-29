@@ -1,4 +1,4 @@
-"""Python interface to the Prolog knowledge base."""
+"""Calls into Prolog from the Python side."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ _COMPONENT_CATEGORIES = {
 
 
 class Component(TypedDict):
-    """A row from the Prolog component catalog."""
+    """One part from the catalog."""
 
     id: str
     category: str
@@ -34,28 +34,28 @@ class Component(TypedDict):
 
 
 class BuildCheck(TypedDict):
-    """One result from a build check."""
+    """Result for one rule."""
 
     name: str
     result: dict[str, Any]
 
 
 class BuildResult(TypedDict):
-    """A build verdict and its checks."""
+    """Overall result plus the individual checks."""
 
     verdict: str
     checks: list[BuildCheck]
 
 
 class PowerEstimate(TypedDict):
-    """Estimated draw and required PSU wattage."""
+    """Power estimate and the PSU target."""
 
     estimated_draw_w: int
     required_psu_w: int
 
 
 class PSURecommendation(TypedDict):
-    """A PSU that meets the estimate."""
+    """A PSU with enough wattage for the estimate."""
 
     id: str
     name: str
@@ -63,13 +63,13 @@ class PSURecommendation(TypedDict):
 
 
 class PrologConnectionError(RuntimeError):
-    """Raised when PySwip cannot load the knowledge base."""
+    """Something went wrong loading or querying Prolog."""
 
 
 class PrologService:
-    """Python wrapper for queries to the Prolog knowledge base."""
+    """Keeps the Prolog queries out of the UI code."""
 
-    # Set up the PySwip connection and load the knowledge base.
+    # Load the .pl file through PySwip.
     def __init__(self, knowledge_base: str | Path | None = None) -> None:
         self.knowledge_base = Path(
             knowledge_base or Path(__file__).with_name("knowledge_base.pl")
@@ -87,7 +87,7 @@ class PrologService:
                 f"Could not connect to SWI-Prolog or load the knowledge base: {exc}"
             ) from exc
 
-    # Get every part, or just the ones in a category.
+    # No category means get all the parts.
     def list_components(self, category: str | None = None) -> list[Component]:
         if category is not None and category not in _COMPONENT_CATEGORIES:
             raise ValueError(f"Unknown component category: {category}")
@@ -104,7 +104,7 @@ class PrologService:
             for row in rows
         ]
 
-    # Check the selected parts and return the results.
+    # Put the selections into a build term and ask Prolog to check it.
     def check_build(
         self,
         cpu: ComponentId | None,
@@ -140,7 +140,7 @@ class PrologService:
             ],
         }
 
-    # Get the estimated draw and PSU wattage target.
+    # Get the power estimate, including the extra headroom.
     def estimate_system_power(self, cpu: ComponentId, gpu: ComponentId) -> PowerEstimate:
         cpu_atom = self._component_atom(cpu)
         gpu_atom = self._component_atom(gpu)
@@ -154,7 +154,7 @@ class PrologService:
             "required_psu_w": int(rows[0]["RequiredW"]),
         }
 
-    # Pick the smallest PSU in the catalog that meets the estimate.
+    # Smallest PSU in the catalog that's still enough.
     def lowest_recommended_psu(
         self, cpu: ComponentId, gpu: ComponentId
     ) -> PSURecommendation | None:
@@ -172,14 +172,14 @@ class PrologService:
             "required_psu_w": int(rows[0]["RequiredW"]),
         }
 
-    # Run a query and return its variable bindings.
+    # Collect the query answers before returning to the caller.
     def _query(self, goal: str) -> list[dict[str, Any]]:
         try:
             return list(self.prolog.query(goal, catcherrors=True))
         except PySwipError as exc:
             raise PrologConnectionError(f"Prolog query failed: {exc}") from exc
 
-    # Check an ID before putting it in a Prolog query.
+    # Only allow normal IDs here, not extra Prolog query text.
     @staticmethod
     def _component_atom(component_id: ComponentId | None) -> str:
         if component_id is None:
@@ -188,7 +188,7 @@ class PrologService:
             raise ValueError(f"Invalid component ID: {component_id!r}")
         return component_id
 
-    # Turn a Prolog result into a Python dictionary.
+    # Unpack terms like sufficient(342) into fields Python can use.
     @staticmethod
     def _decode_result(term: Any) -> dict[str, Any]:
         if isinstance(term, bytes):

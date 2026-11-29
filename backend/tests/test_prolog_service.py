@@ -2,7 +2,7 @@ from pathlib import Path
 import sys
 import unittest
 
-# Add the project folder so this file also works when run directly.
+# Needed when running this file by itself.
 project_root = Path(__file__).resolve().parents[2]
 if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
@@ -13,11 +13,11 @@ from backend.prolog_service import PrologService
 class PrologServiceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # Load the knowledge base once; all tests can share this connection.
+        # Load it once for the tests here.
         cls.service = PrologService()
 
     def test_lists_components_by_category(self):
-        # A category filter should return only CPUs and include a known model.
+        # CPU filter shouldn't bring back other kinds of parts.
         cpus = self.service.list_components("cpu")
 
         self.assertTrue(cpus)
@@ -25,7 +25,7 @@ class PrologServiceTests(unittest.TestCase):
         self.assertTrue(any(cpu["id"] == "ryzen_5_7600" for cpu in cpus))
 
     def test_estimates_system_power(self):
-        # Keep the 100 W system allowance and 1.2 headroom calculation in check.
+        # Includes the extra 100 W and 20% headroom.
         estimate = self.service.estimate_system_power(
             "ryzen_5_7600", "msi_rtx_4060_ventus_2x"
         )
@@ -34,7 +34,7 @@ class PrologServiceTests(unittest.TestCase):
         self.assertEqual(estimate["required_psu_w"], 342)
 
     def test_recommends_lowest_sufficient_psu(self):
-        # The 550 W unit is the smallest catalog PSU above this build's estimate.
+        # 550 W should be the smallest option that covers this build.
         recommendation = self.service.lowest_recommended_psu(
             "ryzen_5_7600", "msi_rtx_4060_ventus_2x"
         )
@@ -43,7 +43,7 @@ class PrologServiceTests(unittest.TestCase):
         self.assertEqual(recommendation["id"], "seasonic_focus_gx_550")
 
     def test_accepts_a_compatible_full_build(self):
-        # These parts should fit together, including the M.2 drive and cooler.
+        # Known working example, with storage included.
         result = self.service.check_build(
             cpu="ryzen_5_7600",
             motherboard="msi_pro_b650s_wifi",
@@ -74,12 +74,12 @@ class PrologServiceTests(unittest.TestCase):
         )
 
     def test_rejects_unknown_categories(self):
-        # Catch misspelled categories before sending them to Prolog.
+        # Bad category names should stop here.
         with self.assertRaises(ValueError):
             self.service.list_components("sound_card")
 
     def test_rejects_invalid_component_ids(self):
-        # Component IDs must not allow arbitrary Prolog query text.
+        # An ID shouldn't be able to sneak in another Prolog command.
         with self.assertRaises(ValueError):
             self.service._component_atom("cpu);halt")
 
