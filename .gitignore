@@ -5,3 +5,6 @@ __pycache__/
 # Local virtual environments
 .venv/
 venv/
+
+# Keep presentation materials local
+/docs/presentation/
